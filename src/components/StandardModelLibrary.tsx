@@ -1,7 +1,7 @@
 // src/components/StandardModelLibrary.tsx
 
 import { useState } from 'react';
-import { X, Atom, Zap, Activity, Link, ChevronRight, ChevronLeft, Hexagon, Layers, ArrowLeft } from 'lucide-react';
+import { X, Atom, Zap, Activity, ChevronRight, ChevronLeft, Hexagon, Layers, ArrowLeft } from 'lucide-react';
 
 const elementaryParticles = [
   {
@@ -14,6 +14,17 @@ const elementaryParticles = [
     spin: '1/2',
     mass: '2.2 MeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
+    quantumNumbers: {
+      baryonNumber: '+1/3',
+      isospin: '1/2',
+      isospinZ: '+1/2',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '0',
+      topness: '0',
+      parity: '+',
+      colorCharge: 'r, g, b'
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 1.26 × 10⁻⁵', detail: 'Coupling to Higgs field' },
     desc: 'The lightest of all quarks. Along with the down quark, it forms the protons and neutrons of atomic nuclei.',
     color: 'bg-fuchsia-600',
@@ -30,8 +41,19 @@ const elementaryParticles = [
     spin: '1/2',
     mass: '4.7 MeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
+    quantumNumbers: {
+      baryonNumber: '+1/3',
+      isospin: '1/2',
+      isospinZ: '-1/2',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '0',
+      topness: '0',
+      parity: '+',
+      colorCharge: 'r, g, b'
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 2.70 × 10⁻⁵', detail: 'Coupling to Higgs field' },
-    desc: ' Slightly heavier than the up quark. It is the second constituent of nucleons (protons/neutrons).',
+    desc: 'Slightly heavier than the up quark. It is the second constituent of nucleons (protons/neutrons).',
     color: 'bg-fuchsia-600',
     glow: 'shadow-fuchsia-500/50',
     textColor: 'text-fuchsia-200'
@@ -46,6 +68,17 @@ const elementaryParticles = [
     spin: '1/2',
     mass: '1.27 GeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
+    quantumNumbers: {
+      baryonNumber: '+1/3',
+      isospin: '0',
+      isospinZ: '0',
+      strangeness: '0',
+      charm: '+1',
+      bottomness: '0',
+      topness: '0',
+      parity: '+',
+      colorCharge: 'r, g, b'
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 7.3 × 10⁻³', detail: 'Coupling to Higgs field' },
     desc: 'Much heavier than the first generation quarks. Discovered in 1974 during the "November Revolution" of particle physics.',
     color: 'bg-fuchsia-700',
@@ -62,6 +95,17 @@ const elementaryParticles = [
     spin: '1/2',
     mass: '96 MeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
+    quantumNumbers: {
+      baryonNumber: '+1/3',
+      isospin: '0',
+      isospinZ: '0',
+      strangeness: '-1',
+      charm: '0',
+      bottomness: '0',
+      topness: '0',
+      parity: '+',
+      colorCharge: 'r, g, b'
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 5.5 × 10⁻⁴', detail: 'Coupling to Higgs field' },
     desc: 'Found in Kaons. The first quark to introduce the property of "strangeness", necessitating a new quantum number.',
     color: 'bg-fuchsia-700',
@@ -78,6 +122,17 @@ const elementaryParticles = [
     spin: '1/2',
     mass: '173 GeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
+    quantumNumbers: {
+      baryonNumber: '+1/3',
+      isospin: '0',
+      isospinZ: '0',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '0',
+      topness: '+1',
+      parity: '+',
+      colorCharge: 'r, g, b'
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 0.99', detail: 'Near unity - heaviest particle' },
     desc: 'The most massive of all elementary particles. It decays so rapidly via the weak force that it cannot hadronize.',
     color: 'bg-fuchsia-800',
@@ -94,6 +149,17 @@ const elementaryParticles = [
     spin: '1/2',
     mass: '4.18 GeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
+    quantumNumbers: {
+      baryonNumber: '+1/3',
+      isospin: '0',
+      isospinZ: '0',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '-1',
+      topness: '0',
+      parity: '+',
+      colorCharge: 'r, g, b'
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 0.024', detail: 'Coupling to Higgs field' },
     desc: 'Implies the existence of the top quark upon discovery. Vital for CP violation studies in B-meson decays.',
     color: 'bg-fuchsia-800',
@@ -110,6 +176,15 @@ const elementaryParticles = [
     spin: '1/2',
     mass: '< 1.1 eV/c²',
     interactions: ['Weak', 'Gravity'],
+    quantumNumbers: {
+      leptonNumber: '+1',
+      electronNumber: '+1',
+      muonNumber: '0',
+      tauNumber: '0',
+      weakIsospin: '1/2',
+      weakIsospinZ: '+1/2',
+      hypercharge: '-1'
+    },
     coupling: { label: 'Yukawa (y)', value: '< 10⁻¹¹', detail: 'Extremely weak (Dirac mass assumption)' },
     desc: 'Emitted during beta decay. Has an incredibly small non-zero mass and interacts only via the weak force.',
     color: 'bg-emerald-600',
@@ -126,6 +201,15 @@ const elementaryParticles = [
     spin: '1/2',
     mass: '0.511 MeV/c²',
     interactions: ['Weak', 'Electromagnetic', 'Gravity'],
+    quantumNumbers: {
+      leptonNumber: '+1',
+      electronNumber: '+1',
+      muonNumber: '0',
+      tauNumber: '0',
+      weakIsospin: '1/2',
+      weakIsospinZ: '-1/2',
+      hypercharge: '-1'
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 2.9 × 10⁻⁶', detail: 'Sets atomic scale size' },
     desc: 'The familiar carrier of electricity and chemical bonding. A stable lepton acting as the point particle prototype.',
     color: 'bg-emerald-600',
@@ -142,6 +226,15 @@ const elementaryParticles = [
     spin: '1/2',
     mass: '< 0.17 MeV/c²',
     interactions: ['Weak', 'Gravity'],
+    quantumNumbers: {
+      leptonNumber: '+1',
+      electronNumber: '0',
+      muonNumber: '+1',
+      tauNumber: '0',
+      weakIsospin: '1/2',
+      weakIsospinZ: '+1/2',
+      hypercharge: '-1'
+    },
     coupling: { label: 'Yukawa (y)', value: 'Very Small', detail: 'Neutrino mass mechanism debated' },
     desc: 'Associated with muon interactions. Confirmed distinct from the electron neutrino in 1962.',
     color: 'bg-emerald-700',
@@ -158,6 +251,15 @@ const elementaryParticles = [
     spin: '1/2',
     mass: '105.7 MeV/c²',
     interactions: ['Weak', 'Electromagnetic', 'Gravity'],
+    quantumNumbers: {
+      leptonNumber: '+1',
+      electronNumber: '0',
+      muonNumber: '+1',
+      tauNumber: '0',
+      weakIsospin: '1/2',
+      weakIsospinZ: '-1/2',
+      hypercharge: '-1'
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 6.0 × 10⁻⁴', detail: 'Coupling to Higgs field' },
     desc: 'Similar to an electron but ~200x heavier. Unstable, decaying into an electron and neutrinos. "Who ordered that?" - Rabi.',
     color: 'bg-emerald-700',
@@ -174,6 +276,15 @@ const elementaryParticles = [
     spin: '1/2',
     mass: '< 18.2 MeV/c²',
     interactions: ['Weak', 'Gravity'],
+    quantumNumbers: {
+      leptonNumber: '+1',
+      electronNumber: '0',
+      muonNumber: '0',
+      tauNumber: '+1',
+      weakIsospin: '1/2',
+      weakIsospinZ: '+1/2',
+      hypercharge: '-1'
+    },
     coupling: { label: 'Yukawa (y)', value: 'Very Small', detail: 'Neutrino mass mechanism debated' },
     desc: 'The last lepton to be discovered (2000). Associated with the heavy Tau lepton.',
     color: 'bg-emerald-800',
@@ -190,6 +301,15 @@ const elementaryParticles = [
     spin: '1/2',
     mass: '1.777 GeV/c²',
     interactions: ['Weak', 'Electromagnetic', 'Gravity'],
+    quantumNumbers: {
+      leptonNumber: '+1',
+      electronNumber: '0',
+      muonNumber: '0',
+      tauNumber: '+1',
+      weakIsospin: '1/2',
+      weakIsospinZ: '-1/2',
+      hypercharge: '-1'
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 0.01', detail: 'Coupling to Higgs field' },
     desc: 'The heaviest lepton, massive enough to decay into hadrons (quarks/mesons), unlike electrons or muons.',
     color: 'bg-emerald-800',
@@ -206,7 +326,14 @@ const elementaryParticles = [
     spin: '1',
     mass: '0',
     interactions: ['Strong'],
-    coupling: { label: 'Strong (αₛ)', value: '≈ 0.118', detail: 'At Z-boson mass scale' },
+    quantumNumbers: {
+      colorCharge: '8 types (color-anticolor)',
+      cParity: '-1',
+      parity: '-1',
+      isospin: '0',
+      strangeness: '0'
+    },
+    coupling: { label: 'Strong (αs)', value: '≈ 0.118', detail: 'At Z-boson mass scale (running coupling)' },
     desc: 'The gauge boson of QCD. It carries color charge itself, leading to confinement and asymptotic freedom.',
     color: 'bg-rose-600',
     glow: 'shadow-rose-500/50',
@@ -222,7 +349,15 @@ const elementaryParticles = [
     spin: '1',
     mass: '0',
     interactions: ['Electromagnetic'],
-    coupling: { label: 'EM (α)', value: '≈ 1/137', detail: 'Fine-structure constant' },
+    quantumNumbers: {
+      cParity: '-1',
+      parity: '-1',
+      isospin: '0',
+      strangeness: '0',
+      baryonNumber: '0',
+      leptonNumber: '0'
+    },
+    coupling: { label: 'EM (α)', value: '≈ 1/137.036', detail: 'Fine-structure constant' },
     desc: 'The quantum of the electromagnetic field. Massless, traveling at c. Responsible for EM forces and light.',
     color: 'bg-rose-600',
     glow: 'shadow-rose-500/50',
@@ -236,9 +371,17 @@ const elementaryParticles = [
     generation: null,
     charge: '0',
     spin: '1',
-    mass: '91.2 GeV/c²',
+    mass: '91.19 GeV/c²',
     interactions: ['Weak'],
-    coupling: { label: 'Weak (α₂)', value: '≈ 0.034', detail: 'SU(2) Gauge Coupling' },
+    quantumNumbers: {
+      weakIsospin: '1',
+      weakIsospinZ: '0',
+      parity: '-1 (vector)',
+      cParity: '-1',
+      isospin: '0',
+      strangeness: '0'
+    },
+    coupling: { label: 'Weak (g)', value: '≈ 0.65', detail: 'SU(2) gauge coupling' },
     desc: 'Neutral carrier of the weak force. Its discovery (along with W) confirmed the Electroweak unification.',
     color: 'bg-rose-600',
     glow: 'shadow-rose-500/50',
@@ -252,9 +395,16 @@ const elementaryParticles = [
     generation: null,
     charge: '±1',
     spin: '1',
-    mass: '80.4 GeV/c²',
-    interactions: ['Weak'],
-    coupling: { label: 'Weak (α₂)', value: '≈ 0.034', detail: 'SU(2) Gauge Coupling' },
+    mass: '80.38 GeV/c²',
+    interactions: ['Weak', 'Electromagnetic'],
+    quantumNumbers: {
+      weakIsospin: '1',
+      weakIsospinZ: '±1',
+      parity: '-1 (vector)',
+      isospin: '0',
+      strangeness: '0'
+    },
+    coupling: { label: 'Weak (g)', value: '≈ 0.65', detail: 'SU(2) gauge coupling' },
     desc: 'Charged carrier of the weak force. Responsible for flavor changing interactions (e.g., Beta decay).',
     color: 'bg-rose-600',
     glow: 'shadow-rose-500/50',
@@ -270,7 +420,16 @@ const elementaryParticles = [
     spin: '0',
     mass: '125.1 GeV/c²',
     interactions: ['Weak', 'Gravity', 'Yukawa'],
-    coupling: { label: 'Self (λ)', value: '≈ 0.13', detail: 'Higgs self-coupling' },
+    quantumNumbers: {
+      parity: '+1 (scalar)',
+      cParity: '+1',
+      isospin: '1/2',
+      weakIsospinZ: '-1/2',
+      hypercharge: '+1',
+      baryonNumber: '0',
+      leptonNumber: '0'
+    },
+    coupling: { label: 'Self (λ)', value: '≈ 0.13', detail: 'Higgs quartic self-coupling' },
     desc: 'Excitation of the Higgs field. Its VEV breaks electroweak symmetry, giving mass to W/Z bosons and fermions.',
     color: 'bg-amber-500',
     glow: 'shadow-amber-400/50',
@@ -289,7 +448,19 @@ const baryons = [
     spin: '1/2',
     mass: '938.3 MeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
-    coupling: { label: 'Magnetic (μ)', value: '2.79 μN', detail: 'Anomalous magnetic moment' },
+    quantumNumbers: {
+      baryonNumber: '+1',
+      isospin: '1/2',
+      isospinZ: '+1/2',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '0',
+      parity: '+1',
+      gParity: 'N/A'
+    },
+    decayModes: 'Stable (τ > 10³⁴ years)',
+    magneticMoment: '2.793 μN',
+    discovered: '1917 (Rutherford)',
     desc: 'The only stable hadron. Composed of two up quarks and one down quark. Forms the nucleus of Hydrogen.',
     color: 'bg-blue-600',
     glow: 'shadow-blue-500/50',
@@ -305,7 +476,20 @@ const baryons = [
     spin: '1/2',
     mass: '939.6 MeV/c²',
     interactions: ['Strong', 'Weak', 'Gravity'],
-    coupling: { label: 'Magnetic (μ)', value: '-1.91 μN', detail: 'Non-zero despite neutral charge' },
+    quantumNumbers: {
+      baryonNumber: '+1',
+      isospin: '1/2',
+      isospinZ: '-1/2',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '0',
+      parity: '+1',
+      gParity: 'N/A'
+    },
+    decayModes: 'n → p + e⁻ + ν̄e (β⁻ decay)',
+    lifetime: '879.4 s (free)',
+    magneticMoment: '-1.913 μN',
+    discovered: '1932 (Chadwick)',
     desc: 'Slightly heavier than the proton. Free neutrons decay in ~15 minutes (Beta decay). Stabilized in nuclei.',
     color: 'bg-blue-600',
     glow: 'shadow-blue-500/50',
@@ -321,7 +505,19 @@ const baryons = [
     spin: '1/2',
     mass: '1115.7 MeV/c²',
     interactions: ['Strong', 'Weak', 'Gravity'],
-    coupling: { label: 'Lifetime', value: '2.6 × 10⁻¹⁰ s', detail: 'Decays via Weak force' },
+    quantumNumbers: {
+      baryonNumber: '+1',
+      isospin: '0',
+      isospinZ: '0',
+      strangeness: '-1',
+      charm: '0',
+      bottomness: '0',
+      parity: '+1',
+      gParity: 'N/A'
+    },
+    decayModes: 'Λ → p + π⁻ (64%) | Λ → n + π⁰ (36%)',
+    lifetime: '2.63 × 10⁻¹⁰ s',
+    discovered: '1950 (cosmic rays)',
     desc: 'The lightest baryon containing a strange quark. Its discovery led to the concept of "Strangeness".',
     color: 'bg-blue-700',
     glow: 'shadow-blue-600/50',
@@ -337,7 +533,19 @@ const baryons = [
     spin: '1/2',
     mass: '1189.4 MeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
-    coupling: { label: 'Lifetime', value: '8.0 × 10⁻¹¹ s', detail: 'Decays via Weak force' },
+    quantumNumbers: {
+      baryonNumber: '+1',
+      isospin: '1',
+      isospinZ: '+1',
+      strangeness: '-1',
+      charm: '0',
+      bottomness: '0',
+      parity: '+1',
+      gParity: 'N/A'
+    },
+    decayModes: 'Σ⁺ → p + π⁰ (52%) | Σ⁺ → n + π⁺ (48%)',
+    lifetime: '8.02 × 10⁻¹¹ s',
+    discovered: '1953',
     desc: 'Part of the baryon octet. Contains two up quarks and one strange quark. Decays primarily to pπ⁰ or nπ⁺.',
     color: 'bg-blue-700',
     glow: 'shadow-blue-600/50',
@@ -353,7 +561,19 @@ const baryons = [
     spin: '1/2',
     mass: '1192.6 MeV/c²',
     interactions: ['Strong', 'Electromagnetic', 'Gravity'],
-    coupling: { label: 'Lifetime', value: '7.4 × 10⁻²⁰ s', detail: 'EM decay to Λγ' },
+    quantumNumbers: {
+      baryonNumber: '+1',
+      isospin: '1',
+      isospinZ: '0',
+      strangeness: '-1',
+      charm: '0',
+      bottomness: '0',
+      parity: '+1',
+      gParity: 'N/A'
+    },
+    decayModes: 'Σ⁰ → Λ + γ (100%)',
+    lifetime: '7.4 × 10⁻²⁰ s',
+    discovered: '1956',
     desc: 'Same quark content as Λ⁰ but different isospin. Decays electromagnetically to Λ⁰ + photon, making it extremely short-lived.',
     color: 'bg-blue-700',
     glow: 'shadow-blue-600/50',
@@ -369,7 +589,19 @@ const baryons = [
     spin: '1/2',
     mass: '1197.4 MeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
-    coupling: { label: 'Lifetime', value: '1.5 × 10⁻¹⁰ s', detail: 'Decays via Weak force' },
+    quantumNumbers: {
+      baryonNumber: '+1',
+      isospin: '1',
+      isospinZ: '-1',
+      strangeness: '-1',
+      charm: '0',
+      bottomness: '0',
+      parity: '+1',
+      gParity: 'N/A'
+    },
+    decayModes: 'Σ⁻ → n + π⁻ (99.8%)',
+    lifetime: '1.48 × 10⁻¹⁰ s',
+    discovered: '1953',
     desc: 'The negatively charged member of the Sigma triplet. Decays to nπ⁻ via the weak interaction.',
     color: 'bg-blue-700',
     glow: 'shadow-blue-600/50',
@@ -385,7 +617,19 @@ const baryons = [
     spin: '1/2',
     mass: '1314.9 MeV/c²',
     interactions: ['Strong', 'Weak', 'Gravity'],
-    coupling: { label: 'Strangeness', value: 'S = -2', detail: 'Double strangeness' },
+    quantumNumbers: {
+      baryonNumber: '+1',
+      isospin: '1/2',
+      isospinZ: '+1/2',
+      strangeness: '-2',
+      charm: '0',
+      bottomness: '0',
+      parity: '+1',
+      gParity: 'N/A'
+    },
+    decayModes: 'Ξ⁰ → Λ + π⁰ (99.5%)',
+    lifetime: '2.90 × 10⁻¹⁰ s',
+    discovered: '1952 (cosmic rays)',
     desc: 'Called "cascade" particle because it decays in steps. Contains two strange quarks, discovered in cosmic rays in 1952.',
     color: 'bg-blue-800',
     glow: 'shadow-blue-700/50',
@@ -401,7 +645,19 @@ const baryons = [
     spin: '1/2',
     mass: '1321.7 MeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
-    coupling: { label: 'Lifetime', value: '1.6 × 10⁻¹⁰ s', detail: 'Cascade decay chain' },
+    quantumNumbers: {
+      baryonNumber: '+1',
+      isospin: '1/2',
+      isospinZ: '-1/2',
+      strangeness: '-2',
+      charm: '0',
+      bottomness: '0',
+      parity: '+1',
+      gParity: 'N/A'
+    },
+    decayModes: 'Ξ⁻ → Λ + π⁻ (99.9%)',
+    lifetime: '1.64 × 10⁻¹⁰ s',
+    discovered: '1952',
     desc: 'The charged cascade baryon. Decays to Λ⁰π⁻, which then decays further - hence the "cascade" name.',
     color: 'bg-blue-800',
     glow: 'shadow-blue-700/50',
@@ -417,7 +673,19 @@ const baryons = [
     spin: '3/2',
     mass: '1232 MeV/c²',
     interactions: ['Strong', 'Electromagnetic'],
-    coupling: { label: 'Width', value: '≈ 117 MeV', detail: 'Very short-lived resonance' },
+    quantumNumbers: {
+      baryonNumber: '+1',
+      isospin: '3/2',
+      isospinZ: '+3/2',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '0',
+      parity: '+1',
+      gParity: 'N/A'
+    },
+    decayModes: 'Δ⁺⁺ → p + π⁺ (99.4%)',
+    width: '117 MeV (resonance)',
+    discovered: '1952',
     desc: 'An excited state of the nucleon. Spin 3/2 indicates quark spins are aligned. Decays via strong force to pion+nucleon.',
     color: 'bg-blue-800',
     glow: 'shadow-blue-700/50',
@@ -431,9 +699,21 @@ const baryons = [
     composition: 'sss',
     charge: '-1',
     spin: '3/2',
-    mass: '1672 MeV/c²',
+    mass: '1672.5 MeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic'],
-    coupling: { label: 'Strangeness', value: 'S = -3', detail: 'Maximum strangeness' },
+    quantumNumbers: {
+      baryonNumber: '+1',
+      isospin: '0',
+      isospinZ: '0',
+      strangeness: '-3',
+      charm: '0',
+      bottomness: '0',
+      parity: '+1',
+      gParity: 'N/A'
+    },
+    decayModes: 'Ω⁻ → Λ + K⁻ (68%) | Ω⁻ → Ξ⁰ + π⁻ (24%)',
+    lifetime: '8.21 × 10⁻¹¹ s',
+    discovered: '1964 (Brookhaven)',
     desc: 'Composed of three strange quarks. Its discovery was a triumph for the Quark Model (Eightfold Way prediction).',
     color: 'bg-blue-900',
     glow: 'shadow-blue-800/50',
@@ -449,7 +729,19 @@ const baryons = [
     spin: '1/2',
     mass: '2286.5 MeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
-    coupling: { label: 'Lifetime', value: '2.0 × 10⁻¹³ s', detail: 'Charm quark decay' },
+    quantumNumbers: {
+      baryonNumber: '+1',
+      isospin: '0',
+      isospinZ: '0',
+      strangeness: '0',
+      charm: '+1',
+      bottomness: '0',
+      parity: '+1',
+      gParity: 'N/A'
+    },
+    decayModes: 'Many modes (pK⁻π⁺ common)',
+    lifetime: '2.00 × 10⁻¹³ s',
+    discovered: '1975',
     desc: 'The lightest charmed baryon. First observed in 1975. Contains one charm quark, decaying via the weak force.',
     color: 'bg-blue-900',
     glow: 'shadow-blue-800/50',
@@ -465,7 +757,19 @@ const baryons = [
     spin: '1/2',
     mass: '5619.6 MeV/c²',
     interactions: ['Strong', 'Weak', 'Gravity'],
-    coupling: { label: 'Lifetime', value: '1.5 × 10⁻¹² s', detail: 'Bottom quark decay' },
+    quantumNumbers: {
+      baryonNumber: '+1',
+      isospin: '0',
+      isospinZ: '0',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '-1',
+      parity: '+1',
+      gParity: 'N/A'
+    },
+    decayModes: 'Many modes (Λc⁺ + X common)',
+    lifetime: '1.47 × 10⁻¹² s',
+    discovered: '1991 (CERN)',
     desc: 'The lightest baryon containing a bottom quark. Important for studying CP violation and rare decays at the LHC.',
     color: 'bg-blue-900',
     glow: 'shadow-blue-800/50',
@@ -479,13 +783,55 @@ const mesons = [
     symbol: 'π⁺',
     name: 'Pion',
     type: 'meson',
-    composition: 'u d̄',
+    composition: 'ud̄',
     charge: '+1',
     spin: '0',
     mass: '139.6 MeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic'],
-    coupling: { label: 'Lifetime', value: '2.6 × 10⁻⁸ s', detail: 'Primary nuclear force carrier' },
+    quantumNumbers: {
+      baryonNumber: '0',
+      isospin: '1',
+      isospinZ: '+1',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '0',
+      parity: '-1',
+      cParity: 'N/A (charged)',
+      gParity: '-1'
+    },
+    decayModes: 'π⁺ → μ⁺ + νμ (99.99%)',
+    lifetime: '2.60 × 10⁻⁸ s',
+    discovered: '1947 (Powell)',
     desc: 'The lightest hadron. Exchange of virtual pions explains the residual strong force binding nucleons.',
+    color: 'bg-teal-600',
+    glow: 'shadow-teal-500/50',
+    textColor: 'text-teal-200'
+  },
+  {
+    id: 'pion_zero',
+    symbol: 'π⁰',
+    name: 'Neutral Pion',
+    type: 'meson',
+    composition: '(uū−dd̄)/√2',
+    charge: '0',
+    spin: '0',
+    mass: '135.0 MeV/c²',
+    interactions: ['Strong', 'Electromagnetic'],
+    quantumNumbers: {
+      baryonNumber: '0',
+      isospin: '1',
+      isospinZ: '0',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '0',
+      parity: '-1',
+      cParity: '+1',
+      gParity: '-1'
+    },
+    decayModes: 'π⁰ → γ + γ (98.8%)',
+    lifetime: '8.5 × 10⁻¹⁷ s',
+    discovered: '1950',
+    desc: 'Neutral pion, a superposition of quark states. Decays electromagnetically to two photons extremely quickly.',
     color: 'bg-teal-600',
     glow: 'shadow-teal-500/50',
     textColor: 'text-teal-200'
@@ -495,13 +841,55 @@ const mesons = [
     symbol: 'K⁺',
     name: 'Kaon',
     type: 'meson',
-    composition: 'u s̄',
+    composition: 'us̄',
     charge: '+1',
     spin: '0',
     mass: '493.7 MeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic'],
-    coupling: { label: 'CP Violation', value: 'Historic', detail: 'First observed in Kaon system' },
+    quantumNumbers: {
+      baryonNumber: '0',
+      isospin: '1/2',
+      isospinZ: '+1/2',
+      strangeness: '+1',
+      charm: '0',
+      bottomness: '0',
+      parity: '-1',
+      cParity: 'N/A (charged)',
+      gParity: 'N/A'
+    },
+    decayModes: 'K⁺ → μ⁺ + νμ (63.6%) | K⁺ → π⁺ + π⁰ (20.7%)',
+    lifetime: '1.24 × 10⁻⁸ s',
+    discovered: '1947 (cosmic rays)',
     desc: 'Contains a strange anti-quark. Kaon decay puzzles led to the discovery of Parity violation.',
+    color: 'bg-teal-700',
+    glow: 'shadow-teal-600/50',
+    textColor: 'text-teal-200'
+  },
+  {
+    id: 'kaon_zero',
+    symbol: 'K⁰',
+    name: 'Neutral Kaon',
+    type: 'meson',
+    composition: 'ds̄',
+    charge: '0',
+    spin: '0',
+    mass: '497.6 MeV/c²',
+    interactions: ['Strong', 'Weak'],
+    quantumNumbers: {
+      baryonNumber: '0',
+      isospin: '1/2',
+      isospinZ: '-1/2',
+      strangeness: '+1',
+      charm: '0',
+      bottomness: '0',
+      parity: '-1',
+      cParity: 'N/A (mixed)',
+      gParity: 'N/A'
+    },
+    decayModes: 'Mixes into KS and KL states',
+    lifetime: 'KS: 8.95×10⁻¹¹s | KL: 5.12×10⁻⁸s',
+    discovered: '1947',
+    desc: 'Exhibits particle-antiparticle mixing (K⁰-K̄⁰). CP violation was first discovered in neutral kaon system.',
     color: 'bg-teal-700',
     glow: 'shadow-teal-600/50',
     textColor: 'text-teal-200'
@@ -511,79 +899,28 @@ const mesons = [
     symbol: 'η',
     name: 'Eta Meson',
     type: 'meson',
-    composition: '(uū+dd̄-2ss̄)/√6',
+    composition: '(uū+dd̄−2ss̄)/√6',
     charge: '0',
     spin: '0',
     mass: '547.9 MeV/c²',
     interactions: ['Strong', 'Electromagnetic'],
-    coupling: { label: 'Lifetime', value: '5.0 × 10⁻¹⁹ s', detail: 'EM decay dominant' },
+    quantumNumbers: {
+      baryonNumber: '0',
+      isospin: '0',
+      isospinZ: '0',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '0',
+      parity: '-1',
+      cParity: '+1',
+      gParity: '+1'
+    },
+    decayModes: 'η → γ + γ (39%) | η → 3π⁰ (33%)',
+    lifetime: '5.0 × 10⁻¹⁹ s',
+    discovered: '1961',
     desc: 'A neutral meson that is a quantum superposition of quark-antiquark pairs. Decays primarily to photons.',
     color: 'bg-teal-700',
     glow: 'shadow-teal-600/50',
-    textColor: 'text-teal-200'
-  },
-  {
-    id: 'j_psi',
-    symbol: 'J/ψ',
-    name: 'J/Psi',
-    type: 'meson',
-    composition: 'c c̄',
-    charge: '0',
-    spin: '1',
-    mass: '3096.9 MeV/c²',
-    interactions: ['Strong', 'Electromagnetic'],
-    coupling: { label: 'Width', value: '93 keV', detail: 'Extremely narrow resonance' },
-    desc: 'Charmonium state. Its discovery confirmed the existence of the Charm quark (November Revolution).',
-    color: 'bg-teal-800',
-    glow: 'shadow-teal-700/50',
-    textColor: 'text-teal-200'
-  },
-  {
-    id: 'd_meson',
-    symbol: 'D⁺',
-    name: 'D Meson',
-    type: 'meson',
-    composition: 'c d̄',
-    charge: '+1',
-    spin: '0',
-    mass: '1869.7 MeV/c²',
-    interactions: ['Strong', 'Weak', 'Electromagnetic'],
-    coupling: { label: 'Lifetime', value: '1.0 × 10⁻¹² s', detail: 'Charm quark decay' },
-    desc: 'The lightest meson containing a charm quark. Important for studying charm physics and mixing phenomena.',
-    color: 'bg-teal-800',
-    glow: 'shadow-teal-700/50',
-    textColor: 'text-teal-200'
-  },
-  {
-    id: 'b_meson',
-    symbol: 'B⁺',
-    name: 'B Meson',
-    type: 'meson',
-    composition: 'u b̄',
-    charge: '+1',
-    spin: '0',
-    mass: '5279.3 MeV/c²',
-    interactions: ['Strong', 'Weak', 'Electromagnetic'],
-    coupling: { label: 'Lifetime', value: '1.6 × 10⁻¹² s', detail: 'Bottom quark decay' },
-    desc: 'Contains a bottom antiquark. B-factories study these mesons to probe CP violation and CKM matrix elements.',
-    color: 'bg-teal-800',
-    glow: 'shadow-teal-700/50',
-    textColor: 'text-teal-200'
-  },
-  {
-    id: 'upsilon',
-    symbol: 'Υ',
-    name: 'Upsilon',
-    type: 'meson',
-    composition: 'b b̄',
-    charge: '0',
-    spin: '1',
-    mass: '9460 MeV/c²',
-    interactions: ['Strong', 'Electromagnetic'],
-    coupling: { label: 'Width', value: '54 keV', detail: 'Bottomonium ground state' },
-    desc: 'Bottomonium state. Led to the discovery of the Bottom quark.',
-    color: 'bg-teal-900',
-    glow: 'shadow-teal-800/50',
     textColor: 'text-teal-200'
   },
   {
@@ -591,12 +928,25 @@ const mesons = [
     symbol: 'ρ⁺',
     name: 'Rho Meson',
     type: 'meson',
-    composition: 'u d̄',
+    composition: 'ud̄',
     charge: '+1',
     spin: '1',
-    mass: '775 MeV/c²',
+    mass: '775.3 MeV/c²',
     interactions: ['Strong'],
-    coupling: { label: 'Width', value: '≈ 149 MeV', detail: 'Decays almost instantly' },
+    quantumNumbers: {
+      baryonNumber: '0',
+      isospin: '1',
+      isospinZ: '+1',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '0',
+      parity: '-1',
+      cParity: 'N/A (charged)',
+      gParity: '+1'
+    },
+    decayModes: 'ρ → π + π (99.9%)',
+    width: '149.1 MeV (resonance)',
+    discovered: '1961',
     desc: 'A vector meson (spin 1). Essentially an excited version of the Pion with parallel quark spins.',
     color: 'bg-teal-600',
     glow: 'shadow-teal-500/50',
@@ -607,18 +957,151 @@ const mesons = [
     symbol: 'φ',
     name: 'Phi Meson',
     type: 'meson',
-    composition: 's s̄',
+    composition: 'ss̄',
     charge: '0',
     spin: '1',
     mass: '1019.5 MeV/c²',
     interactions: ['Strong', 'Electromagnetic'],
-    coupling: { label: 'Width', value: '4.3 MeV', detail: 'OZI-suppressed decay' },
+    quantumNumbers: {
+      baryonNumber: '0',
+      isospin: '0',
+      isospinZ: '0',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '0',
+      parity: '-1',
+      cParity: '-1',
+      gParity: '-1'
+    },
+    decayModes: 'φ → K⁺K⁻ (49%) | φ → KS KL (34%)',
+    width: '4.25 MeV',
+    discovered: '1963',
     desc: 'A hidden-strangeness meson. Decays are suppressed by the OZI rule, giving it a relatively narrow width.',
     color: 'bg-teal-700',
     glow: 'shadow-teal-600/50',
     textColor: 'text-teal-200'
+  },
+  {
+    id: 'd_meson',
+    symbol: 'D⁺',
+    name: 'D Meson',
+    type: 'meson',
+    composition: 'cd̄',
+    charge: '+1',
+    spin: '0',
+    mass: '1869.7 MeV/c²',
+    interactions: ['Strong', 'Weak', 'Electromagnetic'],
+    quantumNumbers: {
+      baryonNumber: '0',
+      isospin: '1/2',
+      isospinZ: '+1/2',
+      strangeness: '0',
+      charm: '+1',
+      bottomness: '0',
+      parity: '-1',
+      cParity: 'N/A (charged)',
+      gParity: 'N/A'
+    },
+    decayModes: 'Many modes (K̄⁰π⁺ common)',
+    lifetime: '1.04 × 10⁻¹² s',
+    discovered: '1976',
+    desc: 'The lightest meson containing a charm quark. Important for studying charm physics and mixing phenomena.',
+    color: 'bg-teal-800',
+    glow: 'shadow-teal-700/50',
+    textColor: 'text-teal-200'
+  },
+  {
+    id: 'j_psi',
+    symbol: 'J/ψ',
+    name: 'J/Psi',
+    type: 'meson',
+    composition: 'cc̄',
+    charge: '0',
+    spin: '1',
+    mass: '3096.9 MeV/c²',
+    interactions: ['Strong', 'Electromagnetic'],
+    quantumNumbers: {
+      baryonNumber: '0',
+      isospin: '0',
+      isospinZ: '0',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '0',
+      parity: '-1',
+      cParity: '-1',
+      gParity: '-1'
+    },
+    decayModes: 'J/ψ → hadrons (88%) | J/ψ → e⁺e⁻ (6%)',
+    width: '92.9 keV (very narrow)',
+    discovered: '1974 (November Revolution)',
+    desc: 'Charmonium state. Its discovery confirmed the existence of the Charm quark (November Revolution).',
+    color: 'bg-teal-800',
+    glow: 'shadow-teal-700/50',
+    textColor: 'text-teal-200'
+  },
+  {
+    id: 'b_meson',
+    symbol: 'B⁺',
+    name: 'B Meson',
+    type: 'meson',
+    composition: 'ub̄',
+    charge: '+1',
+    spin: '0',
+    mass: '5279.3 MeV/c²',
+    interactions: ['Strong', 'Weak', 'Electromagnetic'],
+    quantumNumbers: {
+      baryonNumber: '0',
+      isospin: '1/2',
+      isospinZ: '+1/2',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '+1',
+      parity: '-1',
+      cParity: 'N/A (charged)',
+      gParity: 'N/A'
+    },
+    decayModes: 'Many modes (D⁰ + X common)',
+    lifetime: '1.64 × 10⁻¹² s',
+    discovered: '1983 (CLEO)',
+    desc: 'Contains a bottom antiquark. B-factories study these mesons to probe CP violation and CKM matrix elements.',
+    color: 'bg-teal-800',
+    glow: 'shadow-teal-700/50',
+    textColor: 'text-teal-200'
+  },
+  {
+    id: 'upsilon',
+    symbol: 'Υ',
+    name: 'Upsilon',
+    type: 'meson',
+    composition: 'bb̄',
+    charge: '0',
+    spin: '1',
+    mass: '9460.3 MeV/c²',
+    interactions: ['Strong', 'Electromagnetic'],
+    quantumNumbers: {
+      baryonNumber: '0',
+      isospin: '0',
+      isospinZ: '0',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '0',
+      parity: '-1',
+      cParity: '-1',
+      gParity: '-1'
+    },
+    decayModes: 'Υ → hadrons (82%) | Υ → τ⁺τ⁻ (2.6%)',
+    width: '54.0 keV (very narrow)',
+    discovered: '1977 (Fermilab)',
+    desc: 'Bottomonium state. Led to the discovery of the Bottom quark.',
+    color: 'bg-teal-900',
+    glow: 'shadow-teal-800/50',
+    textColor: 'text-teal-200'
   }
 ];
+
+interface QuantumNumbers {
+  [key: string]: string | undefined;
+}
 
 interface Particle {
   id: string;
@@ -631,7 +1114,13 @@ interface Particle {
   spin: string;
   mass: string;
   interactions: string[];
-  coupling: { label: string; value: string; detail: string };
+  quantumNumbers: QuantumNumbers;
+  coupling?: { label: string; value: string; detail: string };
+  decayModes?: string;
+  lifetime?: string;
+  width?: string;
+  magneticMoment?: string;
+  discovered?: string;
   desc: string;
   color: string;
   glow: string;
@@ -643,131 +1132,203 @@ interface ParticleDetailProps {
   onClose: () => void;
 }
 
+const quantumNumberLabels: { [key: string]: string } = {
+  baryonNumber: 'Baryon Number (B)',
+  leptonNumber: 'Lepton Number (L)',
+  electronNumber: 'Electron Number (Le)',
+  muonNumber: 'Muon Number (Lμ)',
+  tauNumber: 'Tau Number (Lτ)',
+  isospin: 'Isospin (I)',
+  isospinZ: 'Isospin Z (I₃)',
+  weakIsospin: 'Weak Isospin (T)',
+  weakIsospinZ: 'Weak Isospin Z (T₃)',
+  hypercharge: 'Hypercharge (Y)',
+  strangeness: 'Strangeness (S)',
+  charm: 'Charm (C)',
+  bottomness: 'Bottomness (B\')',
+  topness: 'Topness (T)',
+  parity: 'Parity (P)',
+  cParity: 'C-Parity (C)',
+  gParity: 'G-Parity (G)',
+  colorCharge: 'Color Charge'
+};
+
 const ParticleDetail = ({ particle, onClose }: ParticleDetailProps) => {
   if (!particle) return null;
 
+  const qn = particle.quantumNumbers;
+  const relevantQuantumNumbers = Object.entries(qn).filter(([, value]) => value !== 'N/A' && value !== undefined);
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity">
-      <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
-        <div className={`h-32 ${particle.color} relative overflow-hidden flex items-center justify-between px-8`}>
-          <div className="absolute -right-10 -top-10 text-9xl opacity-20 font-serif font-bold text-white select-none">
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto"
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+    >
+      <div className="relative w-full max-w-3xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl my-4">
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 bg-black/40 hover:bg-black/60 text-white rounded-full p-2 transition-colors z-20"
+        >
+          <X size={20} />
+        </button>
+
+        <div className={`h-24 ${particle.color} relative overflow-hidden flex items-center px-6 rounded-t-2xl`}>
+          <div className="absolute -right-6 -top-6 text-8xl opacity-20 font-serif font-bold text-white select-none">
             {particle.symbol}
           </div>
           <div>
-            <h2 className="text-4xl font-bold text-white tracking-tight flex items-center gap-3">
+            <h2 className="text-3xl font-bold text-white tracking-tight flex items-center gap-3">
               {particle.name}
-              <span className="text-sm font-normal opacity-80 px-2 py-1 bg-black/20 rounded-full border border-white/10 uppercase tracking-widest">
+              <span className="text-xs font-normal opacity-80 px-2 py-1 bg-black/20 rounded-full border border-white/10 uppercase tracking-widest">
                 {particle.type.replace('_', ' ')}
               </span>
             </h2>
-            <p className="text-white/80 mt-1 font-mono">ID: {particle.id}</p>
+            {particle.discovered && (
+              <p className="text-white/70 text-sm mt-1">Discovered: {particle.discovered}</p>
+            )}
           </div>
-          <button
-            onClick={onClose}
-            className="bg-black/20 hover:bg-black/40 text-white rounded-full p-2 transition-colors z-10"
-          >
-            <X size={24} />
-          </button>
         </div>
 
-        <div className="p-8 grid grid-cols-1 md:grid-cols-2 gap-8 text-slate-300">
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-sm uppercase tracking-widest text-slate-500 mb-2 font-semibold">Properties</h3>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
-                  <div className="text-slate-400 text-xs uppercase mb-1">Mass</div>
-                  <div className="text-xl font-mono text-white">{particle.mass}</div>
-                </div>
-                <div className="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
-                  <div className="text-slate-400 text-xs uppercase mb-1">Charge</div>
-                  <div className="text-xl font-mono text-white">{particle.charge} <span className="text-sm text-slate-500">e</span></div>
-                </div>
-                <div className="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
-                  <div className="text-slate-400 text-xs uppercase mb-1">Spin</div>
-                  <div className="text-xl font-mono text-white">{particle.spin} <span className="text-sm text-slate-500">ħ</span></div>
-                </div>
-                <div className="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
-                  {particle.composition ? (
-                    <>
-                      <div className="text-slate-400 text-xs uppercase mb-1">Quarks</div>
-                      <div className="text-xl font-serif italic text-white">{particle.composition}</div>
-                    </>
-                  ) : (
-                    <>
-                      <div className="text-slate-400 text-xs uppercase mb-1">Gen</div>
-                      <div className="text-xl font-mono text-white">{particle.generation || '-'}</div>
-                    </>
-                  )}
-                </div>
+        <div className="p-6 space-y-6 text-slate-300">
+          <div>
+            <h3 className="text-sm uppercase tracking-widest text-slate-500 mb-3 font-semibold">Basic Properties</h3>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="bg-slate-800/50 p-3 rounded-lg border border-slate-700">
+                <div className="text-slate-400 text-xs uppercase mb-1">Mass</div>
+                <div className="text-lg font-mono text-white">{particle.mass}</div>
               </div>
-            </div>
-
-            <div>
-              <h3 className="text-sm uppercase tracking-widest text-slate-500 mb-2 font-semibold">
-                {particle.composition ? 'Specific Data' : 'Coupling Constant'}
-              </h3>
-              <div className="bg-indigo-900/20 p-4 rounded-xl border border-indigo-500/30 flex items-start gap-3">
-                <Link size={20} className="text-indigo-400 mt-1" />
-                <div>
-                  <div className="text-indigo-200 font-mono text-lg">{particle.coupling.label}</div>
-                  <div className="text-2xl font-bold text-white font-mono my-1">{particle.coupling.value}</div>
-                  <div className="text-xs text-indigo-300/70">{particle.coupling.detail}</div>
-                </div>
+              <div className="bg-slate-800/50 p-3 rounded-lg border border-slate-700">
+                <div className="text-slate-400 text-xs uppercase mb-1">Charge</div>
+                <div className="text-lg font-mono text-white">{particle.charge} e</div>
               </div>
-            </div>
-
-            <div>
-              <h3 className="text-sm uppercase tracking-widest text-slate-500 mb-2 font-semibold">Interactions</h3>
-              <div className="flex flex-wrap gap-2">
-                {particle.interactions.map(force => (
-                  <span key={force} className="px-3 py-1 rounded-full text-xs font-medium bg-slate-800 border border-slate-600 text-slate-300">
-                    {force}
-                  </span>
-                ))}
+              <div className="bg-slate-800/50 p-3 rounded-lg border border-slate-700">
+                <div className="text-slate-400 text-xs uppercase mb-1">Spin</div>
+                <div className="text-lg font-mono text-white">{particle.spin} ħ</div>
+              </div>
+              <div className="bg-slate-800/50 p-3 rounded-lg border border-slate-700">
+                {particle.composition ? (
+                  <>
+                    <div className="text-slate-400 text-xs uppercase mb-1">Quarks</div>
+                    <div className="text-lg font-mono text-white">{particle.composition}</div>
+                  </>
+                ) : (
+                  <>
+                    <div className="text-slate-400 text-xs uppercase mb-1">Generation</div>
+                    <div className="text-lg font-mono text-white">{particle.generation || '—'}</div>
+                  </>
+                )}
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col h-full">
-            <h3 className="text-sm uppercase tracking-widest text-slate-500 mb-2 font-semibold">Description</h3>
-            <div className="bg-slate-800/30 p-6 rounded-xl border border-slate-700 flex-grow">
-              <p className="leading-relaxed text-lg text-slate-200">
-                {particle.desc}
-              </p>
+          <div>
+            <h3 className="text-sm uppercase tracking-widest text-slate-500 mb-3 font-semibold">Quantum Numbers</h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {relevantQuantumNumbers.map(([key, value]) => (
+                <div key={key} className="bg-slate-800/30 px-3 py-2 rounded-lg border border-slate-700/50 flex justify-between items-center">
+                  <span className="text-slate-400 text-xs">{quantumNumberLabels[key] || key}</span>
+                  <span className="text-white font-mono text-sm">{value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
 
-              {particle.type === 'quark' && (
-                <div className="mt-6 pt-6 border-t border-slate-700/50">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <h3 className="text-sm uppercase tracking-widest text-slate-500 mb-3 font-semibold">Interactions</h3>
+              <div className="flex flex-wrap gap-2">
+                {particle.interactions.map(force => {
+                  const forceColors: { [key: string]: string } = {
+                    'Strong': 'bg-red-500/20 border-red-500/40 text-red-300',
+                    'Weak': 'bg-blue-500/20 border-blue-500/40 text-blue-300',
+                    'Electromagnetic': 'bg-yellow-500/20 border-yellow-500/40 text-yellow-300',
+                    'Gravity': 'bg-purple-500/20 border-purple-500/40 text-purple-300',
+                    'Yukawa': 'bg-green-500/20 border-green-500/40 text-green-300'
+                  };
+                  return (
+                    <span key={force} className={`px-3 py-1 rounded-full text-xs font-medium border ${forceColors[force] || 'bg-slate-700 border-slate-600 text-slate-300'}`}>
+                      {force}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+
+            {particle.coupling && (
+              <div>
+                <h3 className="text-sm uppercase tracking-widest text-slate-500 mb-3 font-semibold">Coupling</h3>
+                <div className="bg-indigo-900/20 p-3 rounded-lg border border-indigo-500/30">
+                  <div className="text-indigo-200 text-sm">{particle.coupling.label}</div>
+                  <div className="text-xl font-bold text-white font-mono">{particle.coupling.value}</div>
+                  <div className="text-xs text-indigo-300/70 mt-1">{particle.coupling.detail}</div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {(particle.decayModes || particle.lifetime || particle.width || particle.magneticMoment) && (
+            <div>
+              <h3 className="text-sm uppercase tracking-widest text-slate-500 mb-3 font-semibold">Decay & Lifetime</h3>
+              <div className="bg-slate-800/30 p-4 rounded-lg border border-slate-700/50 space-y-2">
+                {particle.decayModes && (
+                  <div>
+                    <span className="text-slate-400 text-xs">Decay Modes: </span>
+                    <span className="text-white text-sm font-mono">{particle.decayModes}</span>
+                  </div>
+                )}
+                {particle.lifetime && (
+                  <div>
+                    <span className="text-slate-400 text-xs">Lifetime: </span>
+                    <span className="text-white text-sm font-mono">{particle.lifetime}</span>
+                  </div>
+                )}
+                {particle.width && (
+                  <div>
+                    <span className="text-slate-400 text-xs">Decay Width: </span>
+                    <span className="text-white text-sm font-mono">{particle.width}</span>
+                  </div>
+                )}
+                {particle.magneticMoment && (
+                  <div>
+                    <span className="text-slate-400 text-xs">Magnetic Moment: </span>
+                    <span className="text-white text-sm font-mono">{particle.magneticMoment}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          <div>
+            <h3 className="text-sm uppercase tracking-widest text-slate-500 mb-3 font-semibold">Description</h3>
+            <div className="bg-slate-800/30 p-4 rounded-lg border border-slate-700/50">
+              <p className="leading-relaxed text-slate-200">{particle.desc}</p>
+
+              <div className="mt-4 pt-4 border-t border-slate-700/50 flex flex-wrap gap-3">
+                {particle.type === 'quark' && (
                   <div className="flex items-center gap-2 text-fuchsia-300 text-sm">
                     <Atom size={16} />
                     <span>Subject to Color Confinement</span>
                   </div>
-                </div>
-              )}
-              {particle.type === 'gauge_boson' && (
-                <div className="mt-6 pt-6 border-t border-slate-700/50">
+                )}
+                {particle.type === 'gauge_boson' && (
                   <div className="flex items-center gap-2 text-rose-300 text-sm">
                     <Zap size={16} />
                     <span>Force Mediator</span>
                   </div>
-                </div>
-              )}
-              {particle.type === 'scalar_boson' && (
-                <div className="mt-6 pt-6 border-t border-slate-700/50">
+                )}
+                {particle.type === 'scalar_boson' && (
                   <div className="flex items-center gap-2 text-amber-300 text-sm">
                     <Activity size={16} />
                     <span>Symmetry Breaker</span>
                   </div>
-                </div>
-              )}
-              {particle.composition && (
-                <div className="mt-6 pt-6 border-t border-slate-700/50">
+                )}
+                {particle.composition && (
                   <div className="flex items-center gap-2 text-blue-300 text-sm">
                     <Hexagon size={16} />
-                    <span>Composite State (Hadron)</span>
+                    <span>Composite Hadron</span>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -829,7 +1390,7 @@ export default function StandardModelLibrary({ onBack }: Props) {
   const pages = [
     { id: 'elementary', title: 'Standard Model', subtitle: 'Elementary Particles' },
     { id: 'baryons', title: 'Baryons', subtitle: 'Composite Fermions (qqq)' },
-    { id: 'mesons', title: 'Mesons', subtitle: 'Composite Bosons (q q̄)' }
+    { id: 'mesons', title: 'Mesons', subtitle: 'Composite Bosons (qq̄)' }
   ];
 
   const handleNextPage = () => {
@@ -876,8 +1437,8 @@ export default function StandardModelLibrary({ onBack }: Props) {
                   key={f}
                   onClick={() => setFilter(f)}
                   className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${filter === f
-                      ? 'bg-indigo-600 text-white shadow-md'
-                      : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                    ? 'bg-indigo-600 text-white shadow-md'
+                    : 'text-slate-400 hover:text-white hover:bg-slate-800'
                     } capitalize`}
                 >
                   {f}
@@ -911,7 +1472,7 @@ export default function StandardModelLibrary({ onBack }: Props) {
             <p className="text-slate-400 leading-relaxed">
               {page === 0 && "An interactive exploration of the fundamental constituents of matter and the forces that govern them."}
               {page === 1 && "Baryons are composite hadrons made of three quarks (qqq). They make up the bulk of visible matter."}
-              {page === 2 && "Mesons are hadronic subatomic particles composed of one quark and one antiquark (q q̄)."}
+              {page === 2 && "Mesons are hadronic subatomic particles composed of one quark and one antiquark (qq̄)."}
             </p>
           </div>
 
