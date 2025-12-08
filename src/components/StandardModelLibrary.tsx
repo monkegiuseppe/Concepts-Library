@@ -1,16 +1,19 @@
 // src/components/StandardModelLibrary.tsx
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { X, Atom, Zap, Activity, ChevronRight, ChevronLeft, Hexagon, Layers, ArrowLeft } from 'lucide-react';
 
 const elementaryParticles = [
   {
     id: 'up',
     symbol: 'u',
+    antiSymbol: 'ū',
     name: 'Up Quark',
+    antiName: 'Anti-Up Quark',
     type: 'quark',
     generation: 1,
     charge: '+2/3',
+    antiCharge: '-2/3',
     spin: '1/2',
     mass: '2.2 MeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
@@ -25,6 +28,22 @@ const elementaryParticles = [
       parity: '+',
       colorCharge: 'r, g, b'
     },
+    antiQuantumNumbers: {
+      baryonNumber: '-1/3',
+      isospin: '1/2',
+      isospinZ: '-1/2',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '0',
+      topness: '0',
+      parity: '+',
+      colorCharge: 'r̄, ḡ, b̄'
+    },
+    ckmTransitions: {
+      favored: { target: 'd', label: 'u ↔ d', strength: '|Vud| ≈ 0.974' },
+      suppressed: { target: 's', label: 'u ↔ s', strength: '|Vus| ≈ 0.225' },
+      rare: { target: 'b', label: 'u ↔ b', strength: '|Vub| ≈ 0.004' }
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 1.26 × 10⁻⁵', detail: 'Coupling to Higgs field' },
     desc: 'The lightest of all quarks. Along with the down quark, it forms the protons and neutrons of atomic nuclei.',
     color: 'bg-fuchsia-600',
@@ -34,10 +53,13 @@ const elementaryParticles = [
   {
     id: 'down',
     symbol: 'd',
+    antiSymbol: 'd̄',
     name: 'Down Quark',
+    antiName: 'Anti-Down Quark',
     type: 'quark',
     generation: 1,
     charge: '-1/3',
+    antiCharge: '+1/3',
     spin: '1/2',
     mass: '4.7 MeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
@@ -52,6 +74,22 @@ const elementaryParticles = [
       parity: '+',
       colorCharge: 'r, g, b'
     },
+    antiQuantumNumbers: {
+      baryonNumber: '-1/3',
+      isospin: '1/2',
+      isospinZ: '+1/2',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '0',
+      topness: '0',
+      parity: '+',
+      colorCharge: 'r̄, ḡ, b̄'
+    },
+    ckmTransitions: {
+      favored: { target: 'u', label: 'd ↔ u', strength: '|Vud| ≈ 0.974' },
+      suppressed: { target: 'c', label: 'd ↔ c', strength: '|Vcd| ≈ 0.225' },
+      rare: { target: 't', label: 'd ↔ t', strength: '|Vtd| ≈ 0.009' }
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 2.70 × 10⁻⁵', detail: 'Coupling to Higgs field' },
     desc: 'Slightly heavier than the up quark. It is the second constituent of nucleons (protons/neutrons).',
     color: 'bg-fuchsia-600',
@@ -61,10 +99,13 @@ const elementaryParticles = [
   {
     id: 'charm',
     symbol: 'c',
+    antiSymbol: 'c̄',
     name: 'Charm Quark',
+    antiName: 'Anti-Charm Quark',
     type: 'quark',
     generation: 2,
     charge: '+2/3',
+    antiCharge: '-2/3',
     spin: '1/2',
     mass: '1.27 GeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
@@ -79,6 +120,22 @@ const elementaryParticles = [
       parity: '+',
       colorCharge: 'r, g, b'
     },
+    antiQuantumNumbers: {
+      baryonNumber: '-1/3',
+      isospin: '0',
+      isospinZ: '0',
+      strangeness: '0',
+      charm: '-1',
+      bottomness: '0',
+      topness: '0',
+      parity: '+',
+      colorCharge: 'r̄, ḡ, b̄'
+    },
+    ckmTransitions: {
+      favored: { target: 's', label: 'c ↔ s', strength: '|Vcs| ≈ 0.973' },
+      suppressed: { target: 'd', label: 'c ↔ d', strength: '|Vcd| ≈ 0.225' },
+      rare: { target: 'b', label: 'c ↔ b', strength: '|Vcb| ≈ 0.041' }
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 7.3 × 10⁻³', detail: 'Coupling to Higgs field' },
     desc: 'Much heavier than the first generation quarks. Discovered in 1974 during the "November Revolution" of particle physics.',
     color: 'bg-fuchsia-700',
@@ -88,10 +145,13 @@ const elementaryParticles = [
   {
     id: 'strange',
     symbol: 's',
+    antiSymbol: 's̄',
     name: 'Strange Quark',
+    antiName: 'Anti-Strange Quark',
     type: 'quark',
     generation: 2,
     charge: '-1/3',
+    antiCharge: '+1/3',
     spin: '1/2',
     mass: '96 MeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
@@ -106,6 +166,22 @@ const elementaryParticles = [
       parity: '+',
       colorCharge: 'r, g, b'
     },
+    antiQuantumNumbers: {
+      baryonNumber: '-1/3',
+      isospin: '0',
+      isospinZ: '0',
+      strangeness: '+1',
+      charm: '0',
+      bottomness: '0',
+      topness: '0',
+      parity: '+',
+      colorCharge: 'r̄, ḡ, b̄'
+    },
+    ckmTransitions: {
+      favored: { target: 'c', label: 's ↔ c', strength: '|Vcs| ≈ 0.973' },
+      suppressed: { target: 'u', label: 's ↔ u', strength: '|Vus| ≈ 0.225' },
+      rare: { target: 't', label: 's ↔ t', strength: '|Vts| ≈ 0.040' }
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 5.5 × 10⁻⁴', detail: 'Coupling to Higgs field' },
     desc: 'Found in Kaons. The first quark to introduce the property of "strangeness", necessitating a new quantum number.',
     color: 'bg-fuchsia-700',
@@ -115,10 +191,13 @@ const elementaryParticles = [
   {
     id: 'top',
     symbol: 't',
+    antiSymbol: 't̄',
     name: 'Top Quark',
+    antiName: 'Anti-Top Quark',
     type: 'quark',
     generation: 3,
     charge: '+2/3',
+    antiCharge: '-2/3',
     spin: '1/2',
     mass: '173 GeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
@@ -133,6 +212,22 @@ const elementaryParticles = [
       parity: '+',
       colorCharge: 'r, g, b'
     },
+    antiQuantumNumbers: {
+      baryonNumber: '-1/3',
+      isospin: '0',
+      isospinZ: '0',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '0',
+      topness: '-1',
+      parity: '+',
+      colorCharge: 'r̄, ḡ, b̄'
+    },
+    ckmTransitions: {
+      favored: { target: 'b', label: 't ↔ b', strength: '|Vtb| ≈ 0.999' },
+      suppressed: { target: 's', label: 't ↔ s', strength: '|Vts| ≈ 0.040' },
+      rare: { target: 'd', label: 't ↔ d', strength: '|Vtd| ≈ 0.009' }
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 0.99', detail: 'Near unity - heaviest particle' },
     desc: 'The most massive of all elementary particles. It decays so rapidly via the weak force that it cannot hadronize.',
     color: 'bg-fuchsia-800',
@@ -142,10 +237,13 @@ const elementaryParticles = [
   {
     id: 'bottom',
     symbol: 'b',
+    antiSymbol: 'b̄',
     name: 'Bottom Quark',
+    antiName: 'Anti-Bottom Quark',
     type: 'quark',
     generation: 3,
     charge: '-1/3',
+    antiCharge: '+1/3',
     spin: '1/2',
     mass: '4.18 GeV/c²',
     interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
@@ -160,6 +258,22 @@ const elementaryParticles = [
       parity: '+',
       colorCharge: 'r, g, b'
     },
+    antiQuantumNumbers: {
+      baryonNumber: '-1/3',
+      isospin: '0',
+      isospinZ: '0',
+      strangeness: '0',
+      charm: '0',
+      bottomness: '+1',
+      topness: '0',
+      parity: '+',
+      colorCharge: 'r̄, ḡ, b̄'
+    },
+    ckmTransitions: {
+      favored: { target: 'c', label: 'b ↔ c', strength: '|Vcb| ≈ 0.041' },
+      suppressed: { target: 'u', label: 'b ↔ u', strength: '|Vub| ≈ 0.004' },
+      rare: { target: 't', label: 'b ↔ t', strength: '|Vtb| ≈ 0.999 (if energy allows)' }
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 0.024', detail: 'Coupling to Higgs field' },
     desc: 'Implies the existence of the top quark upon discovery. Vital for CP violation studies in B-meson decays.',
     color: 'bg-fuchsia-800',
@@ -169,10 +283,13 @@ const elementaryParticles = [
   {
     id: 'electron_neutrino',
     symbol: 'νe',
+    antiSymbol: 'ν̄e',
     name: 'Electron Neutrino',
+    antiName: 'Electron Antineutrino',
     type: 'lepton',
     generation: 1,
     charge: '0',
+    antiCharge: '0',
     spin: '1/2',
     mass: '< 1.1 eV/c²',
     interactions: ['Weak', 'Gravity'],
@@ -185,6 +302,15 @@ const elementaryParticles = [
       weakIsospinZ: '+1/2',
       hypercharge: '-1'
     },
+    antiQuantumNumbers: {
+      leptonNumber: '-1',
+      electronNumber: '-1',
+      muonNumber: '0',
+      tauNumber: '0',
+      weakIsospin: '1/2',
+      weakIsospinZ: '-1/2',
+      hypercharge: '+1'
+    },
     coupling: { label: 'Yukawa (y)', value: '< 10⁻¹¹', detail: 'Extremely weak (Dirac mass assumption)' },
     desc: 'Emitted during beta decay. Has an incredibly small non-zero mass and interacts only via the weak force.',
     color: 'bg-emerald-600',
@@ -193,11 +319,14 @@ const elementaryParticles = [
   },
   {
     id: 'electron',
-    symbol: 'e',
+    symbol: 'e⁻',
+    antiSymbol: 'e⁺',
     name: 'Electron',
+    antiName: 'Positron',
     type: 'lepton',
     generation: 1,
     charge: '-1',
+    antiCharge: '+1',
     spin: '1/2',
     mass: '0.511 MeV/c²',
     interactions: ['Weak', 'Electromagnetic', 'Gravity'],
@@ -210,6 +339,15 @@ const elementaryParticles = [
       weakIsospinZ: '-1/2',
       hypercharge: '-1'
     },
+    antiQuantumNumbers: {
+      leptonNumber: '-1',
+      electronNumber: '-1',
+      muonNumber: '0',
+      tauNumber: '0',
+      weakIsospin: '1/2',
+      weakIsospinZ: '+1/2',
+      hypercharge: '+1'
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 2.9 × 10⁻⁶', detail: 'Sets atomic scale size' },
     desc: 'The familiar carrier of electricity and chemical bonding. A stable lepton acting as the point particle prototype.',
     color: 'bg-emerald-600',
@@ -219,10 +357,13 @@ const elementaryParticles = [
   {
     id: 'muon_neutrino',
     symbol: 'νμ',
+    antiSymbol: 'ν̄μ',
     name: 'Muon Neutrino',
+    antiName: 'Muon Antineutrino',
     type: 'lepton',
     generation: 2,
     charge: '0',
+    antiCharge: '0',
     spin: '1/2',
     mass: '< 0.17 MeV/c²',
     interactions: ['Weak', 'Gravity'],
@@ -235,6 +376,15 @@ const elementaryParticles = [
       weakIsospinZ: '+1/2',
       hypercharge: '-1'
     },
+    antiQuantumNumbers: {
+      leptonNumber: '-1',
+      electronNumber: '0',
+      muonNumber: '-1',
+      tauNumber: '0',
+      weakIsospin: '1/2',
+      weakIsospinZ: '-1/2',
+      hypercharge: '+1'
+    },
     coupling: { label: 'Yukawa (y)', value: 'Very Small', detail: 'Neutrino mass mechanism debated' },
     desc: 'Associated with muon interactions. Confirmed distinct from the electron neutrino in 1962.',
     color: 'bg-emerald-700',
@@ -243,11 +393,14 @@ const elementaryParticles = [
   },
   {
     id: 'muon',
-    symbol: 'μ',
+    symbol: 'μ⁻',
+    antiSymbol: 'μ⁺',
     name: 'Muon',
+    antiName: 'Antimuon',
     type: 'lepton',
     generation: 2,
     charge: '-1',
+    antiCharge: '+1',
     spin: '1/2',
     mass: '105.7 MeV/c²',
     interactions: ['Weak', 'Electromagnetic', 'Gravity'],
@@ -260,6 +413,15 @@ const elementaryParticles = [
       weakIsospinZ: '-1/2',
       hypercharge: '-1'
     },
+    antiQuantumNumbers: {
+      leptonNumber: '-1',
+      electronNumber: '0',
+      muonNumber: '-1',
+      tauNumber: '0',
+      weakIsospin: '1/2',
+      weakIsospinZ: '+1/2',
+      hypercharge: '+1'
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 6.0 × 10⁻⁴', detail: 'Coupling to Higgs field' },
     desc: 'Similar to an electron but ~200x heavier. Unstable, decaying into an electron and neutrinos. "Who ordered that?" - Rabi.',
     color: 'bg-emerald-700',
@@ -269,10 +431,13 @@ const elementaryParticles = [
   {
     id: 'tau_neutrino',
     symbol: 'ντ',
+    antiSymbol: 'ν̄τ',
     name: 'Tau Neutrino',
+    antiName: 'Tau Antineutrino',
     type: 'lepton',
     generation: 3,
     charge: '0',
+    antiCharge: '0',
     spin: '1/2',
     mass: '< 18.2 MeV/c²',
     interactions: ['Weak', 'Gravity'],
@@ -285,6 +450,15 @@ const elementaryParticles = [
       weakIsospinZ: '+1/2',
       hypercharge: '-1'
     },
+    antiQuantumNumbers: {
+      leptonNumber: '-1',
+      electronNumber: '0',
+      muonNumber: '0',
+      tauNumber: '-1',
+      weakIsospin: '1/2',
+      weakIsospinZ: '-1/2',
+      hypercharge: '+1'
+    },
     coupling: { label: 'Yukawa (y)', value: 'Very Small', detail: 'Neutrino mass mechanism debated' },
     desc: 'The last lepton to be discovered (2000). Associated with the heavy Tau lepton.',
     color: 'bg-emerald-800',
@@ -293,11 +467,14 @@ const elementaryParticles = [
   },
   {
     id: 'tau',
-    symbol: 'τ',
+    symbol: 'τ⁻',
+    antiSymbol: 'τ⁺',
     name: 'Tau',
+    antiName: 'Antitau',
     type: 'lepton',
     generation: 3,
     charge: '-1',
+    antiCharge: '+1',
     spin: '1/2',
     mass: '1.777 GeV/c²',
     interactions: ['Weak', 'Electromagnetic', 'Gravity'],
@@ -310,6 +487,15 @@ const elementaryParticles = [
       weakIsospinZ: '-1/2',
       hypercharge: '-1'
     },
+    antiQuantumNumbers: {
+      leptonNumber: '-1',
+      electronNumber: '0',
+      muonNumber: '0',
+      tauNumber: '-1',
+      weakIsospin: '1/2',
+      weakIsospinZ: '+1/2',
+      hypercharge: '+1'
+    },
     coupling: { label: 'Yukawa (y)', value: '≈ 0.01', detail: 'Coupling to Higgs field' },
     desc: 'The heaviest lepton, massive enough to decay into hadrons (quarks/mesons), unlike electrons or muons.',
     color: 'bg-emerald-800',
@@ -319,10 +505,13 @@ const elementaryParticles = [
   {
     id: 'gluon',
     symbol: 'g',
+    antiSymbol: 'g',
     name: 'Gluon',
+    antiName: 'Gluon',
     type: 'gauge_boson',
     generation: null,
     charge: '0',
+    antiCharge: '0',
     spin: '1',
     mass: '0',
     interactions: ['Strong'],
@@ -333,6 +522,14 @@ const elementaryParticles = [
       isospin: '0',
       strangeness: '0'
     },
+    antiQuantumNumbers: {
+      colorCharge: '8 types (anticolor-color)',
+      cParity: '-1',
+      parity: '-1',
+      isospin: '0',
+      strangeness: '0'
+    },
+    isSelfAntiparticle: true,
     coupling: { label: 'Strong (αs)', value: '≈ 0.118', detail: 'At Z-boson mass scale (running coupling)' },
     desc: 'The gauge boson of QCD. It carries color charge itself, leading to confinement and asymptotic freedom.',
     color: 'bg-rose-600',
@@ -342,10 +539,13 @@ const elementaryParticles = [
   {
     id: 'photon',
     symbol: 'γ',
+    antiSymbol: 'γ',
     name: 'Photon',
+    antiName: 'Photon',
     type: 'gauge_boson',
     generation: null,
     charge: '0',
+    antiCharge: '0',
     spin: '1',
     mass: '0',
     interactions: ['Electromagnetic'],
@@ -357,6 +557,15 @@ const elementaryParticles = [
       baryonNumber: '0',
       leptonNumber: '0'
     },
+    antiQuantumNumbers: {
+      cParity: '-1',
+      parity: '-1',
+      isospin: '0',
+      strangeness: '0',
+      baryonNumber: '0',
+      leptonNumber: '0'
+    },
+    isSelfAntiparticle: true,
     coupling: { label: 'EM (α)', value: '≈ 1/137.036', detail: 'Fine-structure constant' },
     desc: 'The quantum of the electromagnetic field. Massless, traveling at c. Responsible for EM forces and light.',
     color: 'bg-rose-600',
@@ -365,11 +574,14 @@ const elementaryParticles = [
   },
   {
     id: 'z_boson',
-    symbol: 'Z',
+    symbol: 'Z⁰',
+    antiSymbol: 'Z⁰',
     name: 'Z Boson',
+    antiName: 'Z Boson',
     type: 'gauge_boson',
     generation: null,
     charge: '0',
+    antiCharge: '0',
     spin: '1',
     mass: '91.19 GeV/c²',
     interactions: ['Weak'],
@@ -381,6 +593,15 @@ const elementaryParticles = [
       isospin: '0',
       strangeness: '0'
     },
+    antiQuantumNumbers: {
+      weakIsospin: '1',
+      weakIsospinZ: '0',
+      parity: '-1 (vector)',
+      cParity: '-1',
+      isospin: '0',
+      strangeness: '0'
+    },
+    isSelfAntiparticle: true,
     coupling: { label: 'Weak (g)', value: '≈ 0.65', detail: 'SU(2) gauge coupling' },
     desc: 'Neutral carrier of the weak force. Its discovery (along with W) confirmed the Electroweak unification.',
     color: 'bg-rose-600',
@@ -389,21 +610,32 @@ const elementaryParticles = [
   },
   {
     id: 'w_boson',
-    symbol: 'W',
-    name: 'W Boson',
+    symbol: 'W⁺',
+    antiSymbol: 'W⁻',
+    name: 'W⁺ Boson',
+    antiName: 'W⁻ Boson',
     type: 'gauge_boson',
     generation: null,
-    charge: '±1',
+    charge: '+1',
+    antiCharge: '-1',
     spin: '1',
     mass: '80.38 GeV/c²',
     interactions: ['Weak', 'Electromagnetic'],
     quantumNumbers: {
       weakIsospin: '1',
-      weakIsospinZ: '±1',
+      weakIsospinZ: '+1',
       parity: '-1 (vector)',
       isospin: '0',
       strangeness: '0'
     },
+    antiQuantumNumbers: {
+      weakIsospin: '1',
+      weakIsospinZ: '-1',
+      parity: '-1 (vector)',
+      isospin: '0',
+      strangeness: '0'
+    },
+    isSelfAntiparticle: false,
     coupling: { label: 'Weak (g)', value: '≈ 0.65', detail: 'SU(2) gauge coupling' },
     desc: 'Charged carrier of the weak force. Responsible for flavor changing interactions (e.g., Beta decay).',
     color: 'bg-rose-600',
@@ -412,11 +644,14 @@ const elementaryParticles = [
   },
   {
     id: 'higgs',
-    symbol: 'H',
+    symbol: 'H⁰',
+    antiSymbol: 'H⁰',
     name: 'Higgs Boson',
+    antiName: 'Higgs Boson',
     type: 'scalar_boson',
     generation: null,
     charge: '0',
+    antiCharge: '0',
     spin: '0',
     mass: '125.1 GeV/c²',
     interactions: ['Weak', 'Gravity', 'Yukawa'],
@@ -429,6 +664,16 @@ const elementaryParticles = [
       baryonNumber: '0',
       leptonNumber: '0'
     },
+    antiQuantumNumbers: {
+      parity: '+1 (scalar)',
+      cParity: '+1',
+      isospin: '1/2',
+      weakIsospinZ: '-1/2',
+      hypercharge: '+1',
+      baryonNumber: '0',
+      leptonNumber: '0'
+    },
+    isSelfAntiparticle: true,
     coupling: { label: 'Self (λ)', value: '≈ 0.13', detail: 'Higgs quartic self-coupling' },
     desc: 'Excitation of the Higgs field. Its VEV breaks electroweak symmetry, giving mass to W/Z bosons and fermions.',
     color: 'bg-amber-500',
@@ -1103,18 +1348,34 @@ interface QuantumNumbers {
   [key: string]: string | undefined;
 }
 
+interface CKMTransition {
+  target: string;
+  label: string;
+  strength: string;
+}
+
 interface Particle {
   id: string;
   symbol: string;
+  antiSymbol?: string;
   name: string;
+  antiName?: string;
   type: string;
   generation?: number | null;
   composition?: string;
   charge: string;
+  antiCharge?: string;
   spin: string;
   mass: string;
   interactions: string[];
   quantumNumbers: QuantumNumbers;
+  antiQuantumNumbers?: QuantumNumbers;
+  ckmTransitions?: {
+    favored: CKMTransition;
+    suppressed: CKMTransition;
+    rare: CKMTransition;
+  };
+  isSelfAntiparticle?: boolean;
   coupling?: { label: string; value: string; detail: string };
   decayModes?: string;
   lifetime?: string;
@@ -1154,9 +1415,19 @@ const quantumNumberLabels: { [key: string]: string } = {
 };
 
 const ParticleDetail = ({ particle, onClose }: ParticleDetailProps) => {
+  const [showAnti, setShowAnti] = useState(false);
+
+  useEffect(() => {
+    setShowAnti(false);
+  }, [particle?.id]);
+
   if (!particle) return null;
 
-  const qn = particle.quantumNumbers;
+  const hasAntiparticle = particle.antiSymbol && particle.antiName && !particle.isSelfAntiparticle;
+  const displaySymbol = showAnti && particle.antiSymbol ? particle.antiSymbol : particle.symbol;
+  const displayName = showAnti && particle.antiName ? particle.antiName : particle.name;
+  const displayCharge = showAnti && particle.antiCharge ? particle.antiCharge : particle.charge;
+  const qn = showAnti && particle.antiQuantumNumbers ? particle.antiQuantumNumbers : particle.quantumNumbers;
   const relevantQuantumNumbers = Object.entries(qn).filter(([, value]) => value !== 'N/A' && value !== undefined);
 
   return (
@@ -1174,11 +1445,11 @@ const ParticleDetail = ({ particle, onClose }: ParticleDetailProps) => {
 
         <div className={`h-24 ${particle.color} relative overflow-hidden flex items-center px-6 rounded-t-2xl`}>
           <div className="absolute -right-6 -top-6 text-8xl opacity-20 font-serif font-bold text-white select-none">
-            {particle.symbol}
+            {displaySymbol}
           </div>
-          <div>
+          <div className="flex-1">
             <h2 className="text-3xl font-bold text-white tracking-tight flex items-center gap-3">
-              {particle.name}
+              {displayName}
               <span className="text-xs font-normal opacity-80 px-2 py-1 bg-black/20 rounded-full border border-white/10 uppercase tracking-widest">
                 {particle.type.replace('_', ' ')}
               </span>
@@ -1187,6 +1458,22 @@ const ParticleDetail = ({ particle, onClose }: ParticleDetailProps) => {
               <p className="text-white/70 text-sm mt-1">Discovered: {particle.discovered}</p>
             )}
           </div>
+          {hasAntiparticle && (
+            <button
+              onClick={() => setShowAnti(!showAnti)}
+              className={`ml-4 px-3 py-2 rounded-lg text-sm font-medium transition-all ${showAnti
+                  ? 'bg-white/20 text-white border border-white/30'
+                  : 'bg-black/20 text-white/80 border border-white/10 hover:bg-black/30'
+                }`}
+            >
+              {showAnti ? 'View Particle' : 'View Antiparticle'}
+            </button>
+          )}
+          {particle.isSelfAntiparticle && (
+            <span className="ml-4 px-3 py-2 rounded-lg text-xs font-medium bg-black/20 text-white/60 border border-white/10">
+              Own Antiparticle
+            </span>
+          )}
         </div>
 
         <div className="p-6 space-y-6 text-slate-300">
@@ -1199,7 +1486,7 @@ const ParticleDetail = ({ particle, onClose }: ParticleDetailProps) => {
               </div>
               <div className="bg-slate-800/50 p-3 rounded-lg border border-slate-700">
                 <div className="text-slate-400 text-xs uppercase mb-1">Charge</div>
-                <div className="text-lg font-mono text-white">{particle.charge} e</div>
+                <div className="text-lg font-mono text-white">{displayCharge} e</div>
               </div>
               <div className="bg-slate-800/50 p-3 rounded-lg border border-slate-700">
                 <div className="text-slate-400 text-xs uppercase mb-1">Spin</div>
@@ -1265,6 +1552,31 @@ const ParticleDetail = ({ particle, onClose }: ParticleDetailProps) => {
               </div>
             )}
           </div>
+
+          {particle.ckmTransitions && (
+            <div>
+              <h3 className="text-sm uppercase tracking-widest text-slate-500 mb-3 font-semibold">
+                Weak Decay Transitions (CKM Matrix)
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="bg-green-900/20 p-3 rounded-lg border border-green-500/30">
+                  <div className="text-green-300 text-xs uppercase mb-1 font-semibold">Favored</div>
+                  <div className="text-white font-mono text-lg">{particle.ckmTransitions.favored.label}</div>
+                  <div className="text-green-200/70 text-xs mt-1">{particle.ckmTransitions.favored.strength}</div>
+                </div>
+                <div className="bg-yellow-900/20 p-3 rounded-lg border border-yellow-500/30">
+                  <div className="text-yellow-300 text-xs uppercase mb-1 font-semibold">Cabibbo Suppressed</div>
+                  <div className="text-white font-mono text-lg">{particle.ckmTransitions.suppressed.label}</div>
+                  <div className="text-yellow-200/70 text-xs mt-1">{particle.ckmTransitions.suppressed.strength}</div>
+                </div>
+                <div className="bg-red-900/20 p-3 rounded-lg border border-red-500/30">
+                  <div className="text-red-300 text-xs uppercase mb-1 font-semibold">Doubly Suppressed</div>
+                  <div className="text-white font-mono text-lg">{particle.ckmTransitions.rare.label}</div>
+                  <div className="text-red-200/70 text-xs mt-1">{particle.ckmTransitions.rare.strength}</div>
+                </div>
+              </div>
+            </div>
+          )}
 
           {(particle.decayModes || particle.lifetime || particle.width || particle.magneticMoment) && (
             <div>
@@ -1437,8 +1749,8 @@ export default function StandardModelLibrary({ onBack }: Props) {
                   key={f}
                   onClick={() => setFilter(f)}
                   className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${filter === f
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                      ? 'bg-indigo-600 text-white shadow-md'
+                      : 'text-slate-400 hover:text-white hover:bg-slate-800'
                     } capitalize`}
                 >
                   {f}
