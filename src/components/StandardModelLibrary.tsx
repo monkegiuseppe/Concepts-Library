@@ -328,6 +328,86 @@ const baryons = [
     textColor: 'text-blue-200'
   },
   {
+    id: 'sigma_plus',
+    symbol: 'Σ⁺',
+    name: 'Sigma Plus',
+    type: 'baryon',
+    composition: 'uus',
+    charge: '+1',
+    spin: '1/2',
+    mass: '1189.4 MeV/c²',
+    interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
+    coupling: { label: 'Lifetime', value: '8.0 × 10⁻¹¹ s', detail: 'Decays via Weak force' },
+    desc: 'Part of the baryon octet. Contains two up quarks and one strange quark. Decays primarily to pπ⁰ or nπ⁺.',
+    color: 'bg-blue-700',
+    glow: 'shadow-blue-600/50',
+    textColor: 'text-blue-200'
+  },
+  {
+    id: 'sigma_zero',
+    symbol: 'Σ⁰',
+    name: 'Sigma Zero',
+    type: 'baryon',
+    composition: 'uds',
+    charge: '0',
+    spin: '1/2',
+    mass: '1192.6 MeV/c²',
+    interactions: ['Strong', 'Electromagnetic', 'Gravity'],
+    coupling: { label: 'Lifetime', value: '7.4 × 10⁻²⁰ s', detail: 'EM decay to Λγ' },
+    desc: 'Same quark content as Λ⁰ but different isospin. Decays electromagnetically to Λ⁰ + photon, making it extremely short-lived.',
+    color: 'bg-blue-700',
+    glow: 'shadow-blue-600/50',
+    textColor: 'text-blue-200'
+  },
+  {
+    id: 'sigma_minus',
+    symbol: 'Σ⁻',
+    name: 'Sigma Minus',
+    type: 'baryon',
+    composition: 'dds',
+    charge: '-1',
+    spin: '1/2',
+    mass: '1197.4 MeV/c²',
+    interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
+    coupling: { label: 'Lifetime', value: '1.5 × 10⁻¹⁰ s', detail: 'Decays via Weak force' },
+    desc: 'The negatively charged member of the Sigma triplet. Decays to nπ⁻ via the weak interaction.',
+    color: 'bg-blue-700',
+    glow: 'shadow-blue-600/50',
+    textColor: 'text-blue-200'
+  },
+  {
+    id: 'xi_zero',
+    symbol: 'Ξ⁰',
+    name: 'Xi Zero',
+    type: 'baryon',
+    composition: 'uss',
+    charge: '0',
+    spin: '1/2',
+    mass: '1314.9 MeV/c²',
+    interactions: ['Strong', 'Weak', 'Gravity'],
+    coupling: { label: 'Strangeness', value: 'S = -2', detail: 'Double strangeness' },
+    desc: 'Called "cascade" particle because it decays in steps. Contains two strange quarks, discovered in cosmic rays in 1952.',
+    color: 'bg-blue-800',
+    glow: 'shadow-blue-700/50',
+    textColor: 'text-blue-200'
+  },
+  {
+    id: 'xi_minus',
+    symbol: 'Ξ⁻',
+    name: 'Xi Minus',
+    type: 'baryon',
+    composition: 'dss',
+    charge: '-1',
+    spin: '1/2',
+    mass: '1321.7 MeV/c²',
+    interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
+    coupling: { label: 'Lifetime', value: '1.6 × 10⁻¹⁰ s', detail: 'Cascade decay chain' },
+    desc: 'The charged cascade baryon. Decays to Λ⁰π⁻, which then decays further - hence the "cascade" name.',
+    color: 'bg-blue-800',
+    glow: 'shadow-blue-700/50',
+    textColor: 'text-blue-200'
+  },
+  {
     id: 'delta_plus_plus',
     symbol: 'Δ⁺⁺',
     name: 'Delta Baryon',
@@ -358,6 +438,38 @@ const baryons = [
     color: 'bg-blue-900',
     glow: 'shadow-blue-800/50',
     textColor: 'text-blue-200'
+  },
+  {
+    id: 'lambda_c',
+    symbol: 'Λc⁺',
+    name: 'Charmed Lambda',
+    type: 'baryon',
+    composition: 'udc',
+    charge: '+1',
+    spin: '1/2',
+    mass: '2286.5 MeV/c²',
+    interactions: ['Strong', 'Weak', 'Electromagnetic', 'Gravity'],
+    coupling: { label: 'Lifetime', value: '2.0 × 10⁻¹³ s', detail: 'Charm quark decay' },
+    desc: 'The lightest charmed baryon. First observed in 1975. Contains one charm quark, decaying via the weak force.',
+    color: 'bg-blue-900',
+    glow: 'shadow-blue-800/50',
+    textColor: 'text-blue-200'
+  },
+  {
+    id: 'lambda_b',
+    symbol: 'Λb⁰',
+    name: 'Bottom Lambda',
+    type: 'baryon',
+    composition: 'udb',
+    charge: '0',
+    spin: '1/2',
+    mass: '5619.6 MeV/c²',
+    interactions: ['Strong', 'Weak', 'Gravity'],
+    coupling: { label: 'Lifetime', value: '1.5 × 10⁻¹² s', detail: 'Bottom quark decay' },
+    desc: 'The lightest baryon containing a bottom quark. Important for studying CP violation and rare decays at the LHC.',
+    color: 'bg-blue-900',
+    glow: 'shadow-blue-800/50',
+    textColor: 'text-blue-200'
   }
 ];
 
@@ -367,7 +479,7 @@ const mesons = [
     symbol: 'π⁺',
     name: 'Pion',
     type: 'meson',
-    composition: 'u d-bar',
+    composition: 'u d̄',
     charge: '+1',
     spin: '0',
     mass: '139.6 MeV/c²',
@@ -383,7 +495,7 @@ const mesons = [
     symbol: 'K⁺',
     name: 'Kaon',
     type: 'meson',
-    composition: 'u s-bar',
+    composition: 'u s̄',
     charge: '+1',
     spin: '0',
     mass: '493.7 MeV/c²',
@@ -395,11 +507,27 @@ const mesons = [
     textColor: 'text-teal-200'
   },
   {
+    id: 'eta',
+    symbol: 'η',
+    name: 'Eta Meson',
+    type: 'meson',
+    composition: '(uū+dd̄-2ss̄)/√6',
+    charge: '0',
+    spin: '0',
+    mass: '547.9 MeV/c²',
+    interactions: ['Strong', 'Electromagnetic'],
+    coupling: { label: 'Lifetime', value: '5.0 × 10⁻¹⁹ s', detail: 'EM decay dominant' },
+    desc: 'A neutral meson that is a quantum superposition of quark-antiquark pairs. Decays primarily to photons.',
+    color: 'bg-teal-700',
+    glow: 'shadow-teal-600/50',
+    textColor: 'text-teal-200'
+  },
+  {
     id: 'j_psi',
     symbol: 'J/ψ',
     name: 'J/Psi',
     type: 'meson',
-    composition: 'c c-bar',
+    composition: 'c c̄',
     charge: '0',
     spin: '1',
     mass: '3096.9 MeV/c²',
@@ -411,11 +539,43 @@ const mesons = [
     textColor: 'text-teal-200'
   },
   {
+    id: 'd_meson',
+    symbol: 'D⁺',
+    name: 'D Meson',
+    type: 'meson',
+    composition: 'c d̄',
+    charge: '+1',
+    spin: '0',
+    mass: '1869.7 MeV/c²',
+    interactions: ['Strong', 'Weak', 'Electromagnetic'],
+    coupling: { label: 'Lifetime', value: '1.0 × 10⁻¹² s', detail: 'Charm quark decay' },
+    desc: 'The lightest meson containing a charm quark. Important for studying charm physics and mixing phenomena.',
+    color: 'bg-teal-800',
+    glow: 'shadow-teal-700/50',
+    textColor: 'text-teal-200'
+  },
+  {
+    id: 'b_meson',
+    symbol: 'B⁺',
+    name: 'B Meson',
+    type: 'meson',
+    composition: 'u b̄',
+    charge: '+1',
+    spin: '0',
+    mass: '5279.3 MeV/c²',
+    interactions: ['Strong', 'Weak', 'Electromagnetic'],
+    coupling: { label: 'Lifetime', value: '1.6 × 10⁻¹² s', detail: 'Bottom quark decay' },
+    desc: 'Contains a bottom antiquark. B-factories study these mesons to probe CP violation and CKM matrix elements.',
+    color: 'bg-teal-800',
+    glow: 'shadow-teal-700/50',
+    textColor: 'text-teal-200'
+  },
+  {
     id: 'upsilon',
     symbol: 'Υ',
     name: 'Upsilon',
     type: 'meson',
-    composition: 'b b-bar',
+    composition: 'b b̄',
     charge: '0',
     spin: '1',
     mass: '9460 MeV/c²',
@@ -431,7 +591,7 @@ const mesons = [
     symbol: 'ρ⁺',
     name: 'Rho Meson',
     type: 'meson',
-    composition: 'u d-bar',
+    composition: 'u d̄',
     charge: '+1',
     spin: '1',
     mass: '775 MeV/c²',
@@ -440,6 +600,22 @@ const mesons = [
     desc: 'A vector meson (spin 1). Essentially an excited version of the Pion with parallel quark spins.',
     color: 'bg-teal-600',
     glow: 'shadow-teal-500/50',
+    textColor: 'text-teal-200'
+  },
+  {
+    id: 'phi',
+    symbol: 'φ',
+    name: 'Phi Meson',
+    type: 'meson',
+    composition: 's s̄',
+    charge: '0',
+    spin: '1',
+    mass: '1019.5 MeV/c²',
+    interactions: ['Strong', 'Electromagnetic'],
+    coupling: { label: 'Width', value: '4.3 MeV', detail: 'OZI-suppressed decay' },
+    desc: 'A hidden-strangeness meson. Decays are suppressed by the OZI rule, giving it a relatively narrow width.',
+    color: 'bg-teal-700',
+    glow: 'shadow-teal-600/50',
     textColor: 'text-teal-200'
   }
 ];
@@ -653,7 +829,7 @@ export default function StandardModelLibrary({ onBack }: Props) {
   const pages = [
     { id: 'elementary', title: 'Standard Model', subtitle: 'Elementary Particles' },
     { id: 'baryons', title: 'Baryons', subtitle: 'Composite Fermions (qqq)' },
-    { id: 'mesons', title: 'Mesons', subtitle: 'Composite Bosons (q q-bar)' }
+    { id: 'mesons', title: 'Mesons', subtitle: 'Composite Bosons (q q̄)' }
   ];
 
   const handleNextPage = () => {
@@ -699,11 +875,10 @@ export default function StandardModelLibrary({ onBack }: Props) {
                 <button
                   key={f}
                   onClick={() => setFilter(f)}
-                  className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${
-                    filter === f
+                  className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${filter === f
                       ? 'bg-indigo-600 text-white shadow-md'
                       : 'text-slate-400 hover:text-white hover:bg-slate-800'
-                  } capitalize`}
+                    } capitalize`}
                 >
                   {f}
                 </button>
@@ -736,7 +911,7 @@ export default function StandardModelLibrary({ onBack }: Props) {
             <p className="text-slate-400 leading-relaxed">
               {page === 0 && "An interactive exploration of the fundamental constituents of matter and the forces that govern them."}
               {page === 1 && "Baryons are composite hadrons made of three quarks (qqq). They make up the bulk of visible matter."}
-              {page === 2 && "Mesons are hadronic subatomic particles composed of one quark and one antiquark (q q-bar)."}
+              {page === 2 && "Mesons are hadronic subatomic particles composed of one quark and one antiquark (q q̄)."}
             </p>
           </div>
 
